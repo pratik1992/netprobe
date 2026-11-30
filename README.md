@@ -14,12 +14,12 @@ NetProbe aims to bring these diagnostics together into a single consistent comma
 
 ## Planned Features 
 
-- [] **Network Interfaces:** Inspect interfaces, IP addresses, and MTU.
-- [] **DNS Diagnostics:** Resolve domain names and measure lookup latency.
-- [] **TCP Connectivity:** Test connectivity to remote endpoints and measure connection latency.
-- [] **Routing Information:** Inspect linux routing tables.
-- [] **Network Statics:** Display network interfaces counters.
-- [] **Connectivity Diganostics:** Run multiple checks together.
+- [ ] **Network Interfaces:** Inspect interfaces, IP addresses, and MTU.
+- [ ] **DNS Diagnostics:** Resolve domain names and measure lookup latency.
+- [ ] **TCP Connectivity:** Test connectivity to remote endpoints and measure connection latency.
+- [ ] **Routing Information:** Inspect linux routing tables.
+- [ ] **Network Statics:** Display network interfaces counters.
+- [ ] **Connectivity Diganostics:** Run multiple checks together.
 
 ## Example usage
 
