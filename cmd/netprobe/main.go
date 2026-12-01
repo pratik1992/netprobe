@@ -2,9 +2,8 @@ package main
 
 import (
 	"fmt"
-	"log"
-	"github.com/pratik1992/netprobe/internal/network"
-) 
+	"os"
+)
 
 func main() {
 	fmt.Println("NetProbe - Linux Network Diagnostics")
@@ -12,23 +11,24 @@ func main() {
 
 	fmt.Println()
 
-
-	interfaces,err := network.ListInterfaces()
-	if err != nil {
-		log.Fatal(err)
+	if len(os.Args) < 2 {
+		fmt.Println("\nUsage:")
+		fmt.Println(" netprobe interfaces")
+		fmt.Println(" netprobe dns <hostname>")
+		os.Exit(1)
 	}
 
-	fmt.Println("Network Interfaces:")
+	command := os.Args[1]
 
-	for _,iface := range interfaces {
-		fmt.Printf("\nInterface: %s\n", iface.Name)
-		fmt.Printf(" MTU: %d\n", iface.MTU)
-		fmt.Printf(" MAC: %s\n", iface.HardwareAddr)
-		fmt.Printf(" Flags: %s\n", iface.Flags)
-		fmt.Printf(" UP: %t\n", iface.IsUp)
+	switch command {
+	case "interfaces":
+		runInterfaces()
 
-		for _, addr := range iface.Addresses {
-			fmt.Printf(" IP: %s\n",addr)
-		}
+	case "dns":
+		runDNS()
+	default:
+		fmt.Printf("Unknown command: %s\n", command)
+		os.Exit(1)
 	}
+
 }
