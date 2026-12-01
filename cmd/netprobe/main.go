@@ -15,6 +15,7 @@ func main() {
 		fmt.Println("\nUsage:")
 		fmt.Println(" netprobe interfaces")
 		fmt.Println(" netprobe dns <hostname>")
+		fmt.Println(" netprobe tcp <host:port>")
 		os.Exit(1)
 	}
 
@@ -26,6 +27,8 @@ func main() {
 
 	case "dns":
 		runDNS()
+	case "tcp":
+    	runTCP()
 	default:
 		fmt.Printf("Unknown command: %s\n", command)
 		os.Exit(1)
