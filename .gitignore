@@ -1,0 +1,13 @@
+# Build artifacts
+/netprobe
+/bin/
+/dist/
+*.out
+*.test
+
+# IDE
+.idea/
+.vscode/
+
+# macOS
+.DS_Store
