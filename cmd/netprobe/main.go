@@ -29,6 +29,8 @@ func main() {
 		runDNS()
 	case "tcp":
     	runTCP()
+	case "routes":
+		runRoutes()
 	default:
 		fmt.Printf("Unknown command: %s\n", command)
 		os.Exit(1)
