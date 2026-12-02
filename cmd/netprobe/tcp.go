@@ -27,7 +27,7 @@ func runTCP() {
 	latency, remoteAddr, err := tcp.Probe(ctx,address)
 
 	if err != nil {
-		fmt.Println("Connection failed: %v\n", err)
+		fmt.Printf("Connection failed: %v\n", err)
 		os.Exit(1)
 	}
 

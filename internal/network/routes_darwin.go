@@ -1,6 +1,25 @@
 package network
 
-import "strings"
+import (
+	"context"
+	"fmt"
+	"os/exec"
+	"strings"
+) 
+
+
+
+func ListRoutes(ctx context.Context) ([]RouteInfo, error) {
+
+	cmd := exec.CommandContext(ctx, "netstat", "-rn", "-f", "inet")
+	output, err := cmd.Output()
+
+	if err != nil {
+		return nil, fmt.Errorf("execute netstat: %w", err)
+	}
+
+	return parseRoutes(string(output)), nil
+}
 
 func parseRoutes(output string) []RouteInfo {
 	lines := strings.Split(output, "\n")
