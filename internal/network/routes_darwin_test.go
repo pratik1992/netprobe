@@ -23,18 +23,18 @@ func TestParseRoute(t *testing.T) {
 	defaultRoute := routes[0]
 
 	if defaultRoute.Destination != "default" {
-        t.Errorf("expected destination default, got %s", defaultRoute.Destination)
-    }
+		t.Errorf("expected destination default, got %s", defaultRoute.Destination)
+	}
 
-    if defaultRoute.Gateway != "192.168.29.1" {
-        t.Errorf("expected gateway 192.168.29.1, got %s", defaultRoute.Gateway)
-    }
+	if defaultRoute.Gateway != "192.168.29.1" {
+		t.Errorf("expected gateway 192.168.29.1, got %s", defaultRoute.Gateway)
+	}
 
-    if defaultRoute.Flags != "UGScg" {
-        t.Errorf("expected flags UGScg, got %s", defaultRoute.Flags)
-    }
+	if defaultRoute.Flags != "UGScg" {
+		t.Errorf("expected flags UGScg, got %s", defaultRoute.Flags)
+	}
 
 	if defaultRoute.Interface != "en0" {
-        t.Errorf("expected interface en0, got %s", defaultRoute.Interface)
-    }
+		t.Errorf("expected interface en0, got %s", defaultRoute.Interface)
+	}
 }

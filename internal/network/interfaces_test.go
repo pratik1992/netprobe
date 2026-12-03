@@ -2,7 +2,6 @@ package network
 
 import "testing"
 
-
 func TestListInterfaces(t *testing.T) {
 	interfaces, err := ListInterfaces()
 
@@ -14,7 +13,7 @@ func TestListInterfaces(t *testing.T) {
 		t.Fatal("expected at least one network interface ")
 	}
 
-	for _,iface := range interfaces {
+	for _, iface := range interfaces {
 		if iface.Name == "" {
 			t.Error("interface name should not be empty ")
 		}

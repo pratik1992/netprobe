@@ -18,6 +18,7 @@ func main() {
 		fmt.Println(" netprobe tcp <host:port>")
 		fmt.Println(" netprobe routes")
 		fmt.Println(" netprobe stats <interface>")
+		fmt.Println(" netprobe diagnose <hostname> <host:port>")
 		os.Exit(1)
 	}
 
@@ -35,6 +36,8 @@ func main() {
 		runRoutes()
 	case "stats":
 		runStats()
+	case "diagnose":
+		runDiagnostics()
 	default:
 		fmt.Printf("Unknown command: %s\n", command)
 		os.Exit(1)

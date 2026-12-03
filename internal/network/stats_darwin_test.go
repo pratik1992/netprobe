@@ -2,7 +2,6 @@ package network
 
 import "testing"
 
-
 func TestParseDarwinStats(t *testing.T) {
 	output := `Name Mtu Network Address Ipkts Ierrs Ibytes Opkts Oerrs OBytes Coll
 en0 1500 <Link> aa:bb:cc:dd:ee:ff 1000 2 500000 800 1 300000 0`
@@ -22,12 +21,11 @@ en0 1500 <Link> aa:bb:cc:dd:ee:ff 1000 2 500000 800 1 300000 0`
 
 }
 
-
 func TestParseDarwinStatsMissingInterface(t *testing.T) {
 
 	output := `Name Mtu Network Address Ipkts Ierrs Ibytes Opkts Oerrs OBytes Coll`
 
-	_ , err := parseDarwinStats(output, "en0")
+	_, err := parseDarwinStats(output, "en0")
 	if err == nil {
 		t.Fatal("expected error for missing interface")
 	}

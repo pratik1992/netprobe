@@ -24,7 +24,7 @@ func runTCP() {
 
 	defer cancel()
 
-	latency, remoteAddr, err := tcp.Probe(ctx,address)
+	latency, remoteAddr, err := tcp.Probe(ctx, address)
 
 	if err != nil {
 		fmt.Printf("Connection failed: %v\n", err)
@@ -36,5 +36,5 @@ func runTCP() {
 	fmt.Println("Target:", address)
 	fmt.Println("Status: Connected")
 	fmt.Println("Remote Address:", remoteAddr)
-    fmt.Println("Connection Latency:", latency)
+	fmt.Println("Connection Latency:", latency)
 }

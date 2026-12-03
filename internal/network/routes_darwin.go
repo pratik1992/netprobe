@@ -5,9 +5,7 @@ import (
 	"fmt"
 	"os/exec"
 	"strings"
-) 
-
-
+)
 
 func ListRoutes(ctx context.Context) ([]RouteInfo, error) {
 
@@ -36,9 +34,9 @@ func parseRoutes(output string) []RouteInfo {
 
 		route := RouteInfo{
 			Destination: fields[0],
-			Gateway: fields[1],
-			Flags: fields[2],
-			Interface: fields[3],
+			Gateway:     fields[1],
+			Flags:       fields[2],
+			Interface:   fields[3],
 		}
 
 		routes = append(routes, route)

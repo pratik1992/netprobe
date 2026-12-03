@@ -1,6 +1,8 @@
 package network
 
-import "net"
+import (
+	"net"
+)
 
 type InterfaceInfo struct {
 	Name         string
@@ -37,6 +39,7 @@ func ListInterfaces() ([]InterfaceInfo, error) {
 			MTU:          iface.MTU,
 			HardwareAddr: iface.HardwareAddr.String(),
 			Flags:        iface.Flags.String(),
+			IsUp:         iface.Flags&net.FlagUp != 0,
 			Addresses:    addressStrings,
 		}
 

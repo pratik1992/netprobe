@@ -6,7 +6,6 @@ import (
 	"time"
 )
 
-
 func TestResolver(t *testing.T) {
 	ctx, cancel := context.WithTimeout(
 		context.Background(),
@@ -15,7 +14,7 @@ func TestResolver(t *testing.T) {
 
 	defer cancel()
 
-	ips,err := Resolve(ctx,"google.com")
+	ips, err := Resolve(ctx, "google.com")
 
 	if err != nil {
 		t.Fatalf("DNS resolution failed: %v", err)
